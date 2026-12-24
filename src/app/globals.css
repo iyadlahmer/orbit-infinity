@@ -1,0 +1,498 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #F6F5F0;
+  --bg-surface: #FFFFFF;
+  --accent-cobalt: #0B24FB;
+  --accent-cobalt-hover: #081CC7;
+  --ink-primary: #111216;
+  --ink-muted: #5A5D66;
+  --border-hairline: rgba(17, 18, 22, 0.14);
+  --surface-inverse: #111216;
+  --ink-inverse: #F6F5F0;
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --space-section: clamp(4rem, 8vw, 7.5rem);
+  --space-gutter: clamp(1rem, 3vw, 2.5rem);
+  --header-height: 72px;
+  --color-scheme: light;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-canvas: #090B10;
+    --bg-surface: #111520;
+    --accent-cobalt: #3B5BFF;
+    --accent-cobalt-hover: #5874FF;
+    --ink-primary: #F4F3EE;
+    --ink-muted: #9AA0AE;
+    --border-hairline: rgba(244, 243, 238, 0.14);
+    --surface-inverse: #F4F3EE;
+    --ink-inverse: #090B10;
+    --color-scheme: dark;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-canvas: #090B10;
+  --bg-surface: #111520;
+  --accent-cobalt: #3B5BFF;
+  --accent-cobalt-hover: #5874FF;
+  --ink-primary: #F4F3EE;
+  --ink-muted: #9AA0AE;
+  --border-hairline: rgba(244, 243, 238, 0.14);
+  --surface-inverse: #F4F3EE;
+  --ink-inverse: #090B10;
+  --color-scheme: dark;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-cobalt: var(--accent-cobalt);
+  --color-cobalt-hover: var(--accent-cobalt-hover);
+  --color-ink: var(--ink-primary);
+  --color-muted: var(--ink-muted);
+  --color-hairline: var(--border-hairline);
+  --font-display: var(--font-display), "Space Grotesk", sans-serif;
+  --font-sans: var(--font-sans), "Inter", sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+}
+
+body {
+  font-family: var(--font-sans), "Inter", system-ui, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+/* Focus-visible accessibility outline */
+*:focus-visible {
+  outline: 2px solid var(--accent-cobalt);
+  outline-offset: 3px;
+}
+
+/* Skip to content link */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--accent-cobalt);
+  color: #ffffff;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Subtle archival film grain / paper-tooth overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-infinity {
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: clamp(4.2rem, 15.5vw, 13.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  font-weight: 700;
+  color: var(--accent-cobalt);
+}
+
+.heading-editorial {
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: clamp(1.85rem, 3.6vw, 3.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+.heading-section {
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-size: clamp(1.65rem, 3vw, 2.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+.kicker {
+  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Container queries for destination cards */
+.destination-card-shell {
+  container-type: inline-size;
+  container-name: destination;
+}
+
+.destination-card-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.destination-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@container destination (max-width: 290px) {
+  .destination-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .destination-meta-cell {
+    border-right: none !important;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .destination-meta-cell:last-child {
+    border-bottom: none;
+  }
+}
+
+@container destination (min-width: 480px) {
+  .destination-title {
+    font-size: 1.75rem;
+  }
+}
+
+/* Destination zoom image frame */
+.zoom-frame-img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.group:hover .zoom-frame-img,
+.group:focus-within .zoom-frame-img {
+  transform: scale(1.06);
+}
+
+/* Native <dialog> styling */
+dialog.orbit-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  max-width: min(94vw, 680px);
+  width: 100%;
+  max-height: 92dvh;
+  overflow-y: auto;
+  box-shadow: 0 32px 80px -24px rgba(0, 0, 0, 0.45);
+}
+
+dialog.orbit-dialog::backdrop {
+  background: rgba(9, 11, 16, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+dialog.orbit-dialog[open] {
+  animation: dialog-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+dialog.orbit-drawer {
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: none;
+  border-left: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  width: min(86vw, 360px);
+  height: 100dvh;
+  max-height: 100dvh;
+}
+
+dialog.orbit-drawer::backdrop {
+  background: rgba(9, 11, 16, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+dialog.orbit-drawer[open] {
+  animation: drawer-slide 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes drawer-slide {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Native HTML validation + CSS :has() form feedback */
+.orbit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.orbit-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-size: 0.9375rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.orbit-input:hover:not(:disabled) {
+  border-color: var(--ink-primary);
+}
+
+.orbit-input:focus-visible {
+  border-color: var(--accent-cobalt);
+  outline: 2px solid var(--accent-cobalt);
+  outline-offset: 2px;
+}
+
+.orbit-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.orbit-form[data-attempted="true"] .orbit-field:has(:invalid) .orbit-input {
+  border-color: #C81E1E;
+}
+
+.orbit-form[data-attempted="true"] .orbit-field:has(:invalid) .orbit-field-label {
+  color: #C81E1E;
+}
+
+:root[data-theme="dark"] .orbit-form[data-attempted="true"] .orbit-field:has(:invalid) .orbit-input,
+:root[data-theme="dark"] .orbit-form[data-attempted="true"] .orbit-field:has(:invalid) .orbit-field-label {
+  border-color: #FF6B6B;
+  color: #FF6B6B;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .orbit-form[data-attempted="true"] .orbit-field:has(:invalid) .orbit-input,
+  :root:not([data-theme="light"]) .orbit-form[data-attempted="true"] .orbit-field:has(:invalid) .orbit-field-label {
+    border-color: #FF6B6B;
+    color: #FF6B6B;
+  }
+}
+
+.orbit-field-error {
+  display: none;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: #C81E1E;
+}
+
+:root[data-theme="dark"] .orbit-field-error {
+  color: #FF6B6B;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .orbit-field-error {
+    color: #FF6B6B;
+  }
+}
+
+.orbit-form[data-attempted="true"] .orbit-field:has(:invalid) .orbit-field-error {
+  display: block;
+}
+
+.orbit-form[data-attempted="true"] .orbit-field:has(:valid) .orbit-input {
+  border-color: var(--accent-cobalt);
+}
+
+/* Perforated boarding pass notches */
+.ticket-notch-top,
+.ticket-notch-bottom {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ticket-notch-left {
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ticket-notch-right {
+  position: absolute;
+  right: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Accessible range input for schematic scrubber */
+input[type="range"].orbit-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].orbit-scrubber::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--border-hairline);
+}
+
+input[type="range"].orbit-scrubber::-moz-range-track {
+  height: 2px;
+  background: var(--border-hairline);
+}
+
+input[type="range"].orbit-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -9px;
+  background: var(--accent-cobalt);
+  border: 2px solid var(--bg-surface);
+  border-radius: 0px;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].orbit-scrubber::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--accent-cobalt);
+  border: 2px solid var(--bg-surface);
+  border-radius: 0px;
+}
+
+input[type="range"].orbit-scrubber:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+/* Vertical writing mode for scroll rail */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Ticket tear stub animation */
+.tear-stub {
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease;
+  transform-origin: top left;
+}
+
+.tear-stub[data-tearing="true"] {
+  transform: translate3d(18px, 14px, 0) rotate(5deg);
+  opacity: 0.35;
+}
+
+/* Print support for boarding pass confirmation */
+@media print {
+  header,
+  footer,
+  main,
+  .film-grain {
+    display: none !important;
+  }
+
+  dialog.orbit-dialog {
+    position: static;
+    max-width: 100%;
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+
+  dialog.orbit-dialog::backdrop {
+    display: none;
+  }
+}
+
+/* Reduced motion global respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .zoom-frame-img {
+    transform: none !important;
+  }
+}
